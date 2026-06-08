@@ -10,20 +10,29 @@ import Foundation
 struct ContactStorageService {
     private let sharedUserDefaults: UserDefaults?
     private let standardUserDefaults: UserDefaults
+    private let sharedContactFileStore: SharedContactFileStore
     private let allowsStandardFallback: Bool
     private let contactsKey = Constants.contactsStorageKey
 
     init(
         sharedUserDefaults: UserDefaults? = SharedUserDefaultsProvider.makeSharedDefaults(),
         standardUserDefaults: UserDefaults = .standard,
+        sharedContactFileStore: SharedContactFileStore = SharedContactFileStore(),
         allowsStandardFallback: Bool = true
     ) {
         self.sharedUserDefaults = sharedUserDefaults
         self.standardUserDefaults = standardUserDefaults
+        self.sharedContactFileStore = sharedContactFileStore
         self.allowsStandardFallback = allowsStandardFallback
 
         if allowsStandardFallback {
             Self.migrateContactsIfNeeded(key: contactsKey, from: standardUserDefaults, to: sharedUserDefaults)
+            Self.writeContactFileIfNeeded(
+                key: contactsKey,
+                sharedUserDefaults: sharedUserDefaults,
+                standardUserDefaults: standardUserDefaults,
+                sharedContactFileStore: sharedContactFileStore
+            )
         }
     }
 
@@ -32,6 +41,13 @@ struct ContactStorageService {
     }
 
     func loadContacts() -> [Contact] {
+        let fileResult = sharedContactFileStore.loadContacts()
+        if fileResult.fileExists,
+           fileResult.decodeErrorDescription == nil,
+           fileResult.fileErrorDescription == nil {
+            return sortedContacts(fileResult.contacts)
+        }
+
         if let sharedData = sharedUserDefaults?.data(forKey: contactsKey),
            let contacts = Self.decodeContacts(from: sharedData) {
             return sortedContacts(contacts)
@@ -52,8 +68,16 @@ struct ContactStorageService {
     func saveContacts(_ contacts: [Contact]) {
         do {
             let data = try JSONEncoder().encode(sortedContacts(contacts))
-            storageUserDefaults.set(data, forKey: contactsKey)
-            _ = storageUserDefaults.synchronize()
+            writeSharedFile(contacts)
+
+            if let sharedUserDefaults {
+                sharedUserDefaults.set(data, forKey: contactsKey)
+                _ = sharedUserDefaults.synchronize()
+            } else if allowsStandardFallback {
+                standardUserDefaults.set(data, forKey: contactsKey)
+                _ = standardUserDefaults.synchronize()
+            }
+
             logDebugSave(contactCount: contacts.count)
         } catch {
             assertionFailure("Failed to encode contacts: \(error)")
@@ -74,10 +98,6 @@ struct ContactStorageService {
 
     func deleteContact(id: UUID, from contacts: [Contact]) -> [Contact] {
         sortedContacts(contacts.filter { $0.id != id })
-    }
-
-    private var storageUserDefaults: UserDefaults {
-        sharedUserDefaults ?? standardUserDefaults
     }
 
     private static func decodeContacts(from data: Data) -> [Contact]? {
@@ -133,6 +153,45 @@ struct ContactStorageService {
 
         sharedUserDefaults.set(standardData, forKey: key)
         _ = sharedUserDefaults.synchronize()
+    }
+
+    private static func writeContactFileIfNeeded(
+        key: String,
+        sharedUserDefaults: UserDefaults?,
+        standardUserDefaults: UserDefaults,
+        sharedContactFileStore: SharedContactFileStore
+    ) {
+        let fileResult = sharedContactFileStore.loadContacts()
+        if fileResult.fileExists,
+           fileResult.decodeErrorDescription == nil,
+           fileResult.fileErrorDescription == nil {
+            return
+        }
+
+        let sourceData = sharedUserDefaults?.data(forKey: key) ?? standardUserDefaults.data(forKey: key)
+        guard let sourceData,
+              let contacts = decodeContacts(from: sourceData),
+              !contacts.isEmpty else {
+            return
+        }
+
+        do {
+            _ = try sharedContactFileStore.saveContacts(contacts)
+        } catch {
+            #if DEBUG
+            print("TZ Mate app shared file: failed to write initial contacts file: \(error.localizedDescription)")
+            #endif
+        }
+    }
+
+    private func writeSharedFile(_ contacts: [Contact]) {
+        do {
+            _ = try sharedContactFileStore.saveContacts(sortedContacts(contacts))
+        } catch {
+            #if DEBUG
+            print("TZ Mate app shared file: failed to save contacts: \(error.localizedDescription)")
+            #endif
+        }
     }
 
     private func logDebugSave(contactCount: Int) {

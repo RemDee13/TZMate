@@ -25,11 +25,13 @@ Track A - Development / unsigned build:
 
 - Build from Xcode or with `CODE_SIGNING_ALLOWED=NO`.
 - Use this only for local development and testing.
-- Do not recommend unsigned builds for public users.
+- Unsigned or non-notarized builds may trigger Gatekeeper warnings.
+- Do not recommend unsigned builds for broad public users.
 
 ```sh
 xcodebuild -scheme TZMate -configuration Debug build CODE_SIGNING_ALLOWED=NO
 xcodebuild -scheme TZMateWidgetExtension -configuration Debug build CODE_SIGNING_ALLOWED=NO
+scripts/build_release.sh
 ```
 
 Track B - Public GitHub Release:
@@ -80,7 +82,7 @@ Draft packaging helper:
 scripts/build_release.sh
 ```
 
-The script creates a local Release build and ZIP for testing. Developer ID signing, notarization, and final DMG polish still require release-owner configuration.
+The script creates local Release ZIP and DMG artifacts in `dist/` plus `SHA256SUMS.txt`. If run with `CODE_SIGNING_ALLOWED=NO`, the artifacts are alpha/developer-testing builds. Developer ID signing, notarization, and final DMG polish still require release-owner configuration.
 
 ## 8. GitHub Release
 

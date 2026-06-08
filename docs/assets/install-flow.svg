@@ -1,0 +1,35 @@
+<svg width="1120" height="260" viewBox="0 0 1120 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">TZ Mate installation flow</title>
+  <desc id="desc">Download the DMG from GitHub Releases, drag TZ Mate into Applications, then launch it from the macOS menu bar.</desc>
+  <rect width="1120" height="260" rx="28" fill="#F8FAFC"/>
+  <rect x="32" y="32" width="320" height="196" rx="24" fill="#FFFFFF" stroke="#D8E3EA"/>
+  <rect x="400" y="32" width="320" height="196" rx="24" fill="#FFFFFF" stroke="#D8E3EA"/>
+  <rect x="768" y="32" width="320" height="196" rx="24" fill="#FFFFFF" stroke="#D8E3EA"/>
+
+  <circle cx="84" cy="84" r="28" fill="#DBEAFE"/>
+  <text x="75" y="94" fill="#2563EB" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="28" font-weight="900">1</text>
+  <text x="124" y="80" fill="#0F172A" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="22" font-weight="900">Download</text>
+  <text x="124" y="110" fill="#475569" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="15">Get the latest DMG from</text>
+  <text x="124" y="134" fill="#475569" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="15">GitHub Releases.</text>
+  <rect x="76" y="160" width="210" height="34" rx="17" fill="#EFF6FF"/>
+  <text x="96" y="182" fill="#1D4ED8" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12" font-weight="800">TZMate-v0.1.0-alpha.1.dmg</text>
+
+  <circle cx="452" cy="84" r="28" fill="#CCFBF1"/>
+  <text x="443" y="94" fill="#0F766E" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="28" font-weight="900">2</text>
+  <text x="492" y="80" fill="#0F172A" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="22" font-weight="900">Install</text>
+  <text x="492" y="110" fill="#475569" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="15">Open the DMG and drag</text>
+  <text x="492" y="134" fill="#475569" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="15">TZ Mate to Applications.</text>
+  <rect x="450" y="160" width="88" height="34" rx="17" fill="#ECFDF5"/>
+  <text x="473" y="182" fill="#047857" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13" font-weight="800">TZ</text>
+  <text x="556" y="181" fill="#64748B" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="22" font-weight="700">-></text>
+  <rect x="598" y="160" width="88" height="34" rx="17" fill="#F1F5F9"/>
+  <text x="617" y="182" fill="#334155" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13" font-weight="800">Apps</text>
+
+  <circle cx="820" cy="84" r="28" fill="#FEF3C7"/>
+  <text x="811" y="94" fill="#B45309" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="28" font-weight="900">3</text>
+  <text x="860" y="80" fill="#0F172A" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="22" font-weight="900">Use</text>
+  <text x="860" y="110" fill="#475569" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="15">Launch from Applications.</text>
+  <text x="860" y="134" fill="#475569" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="15">TZ Mate lives in the menu bar.</text>
+  <rect x="846" y="160" width="170" height="34" rx="17" fill="#FFF7ED"/>
+  <text x="884" y="182" fill="#C2410C" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="13" font-weight="800">Menu Bar Utility</text>
+</svg>

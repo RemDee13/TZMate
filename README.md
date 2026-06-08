@@ -1,51 +1,66 @@
 # TZ Mate
 
-TZ Mate is a simple macOS menu bar app and widget for checking client local time, converting time zones, and planning international calls.
+![macOS 13+](https://img.shields.io/badge/macOS-13%2B-111827?style=for-the-badge&logo=apple)
+![Swift](https://img.shields.io/badge/Swift-5-orange?style=for-the-badge&logo=swift&logoColor=white)
+![SwiftUI](https://img.shields.io/badge/SwiftUI-native-0F766E?style=for-the-badge)
+![WidgetKit](https://img.shields.io/badge/WidgetKit-widget-2563EB?style=for-the-badge)
+![License](https://img.shields.io/badge/license-MIT-black?style=for-the-badge)
+
+**TZ Mate** is a native macOS menu bar app and widget for checking client local time, converting time zones, and planning international calls.
 
 Before you call or message an international client, check their local time in one click.
 
-## What It Does
+![TZ Mate preview](docs/assets/readme-hero.svg)
 
-TZ Mate is built for people who work with international clients: real estate agents, sales managers, recruiters, consultants, freelancers, support teams, and remote workers.
+## Why TZ Mate Exists
 
-The app stays small on purpose. It is not a CRM, it has no account system, and it does not need a backend.
+If you work with international clients, it is easy to call too early, message too late, or schedule a meeting across the wrong day boundary. TZ Mate is a small local-first utility for people who need fast timezone confidence without opening a calendar, CRM, or browser tab.
+
+Built for real estate agents, sales teams, recruiters, consultants, freelancers, support teams, and remote workers.
 
 ## Features
 
 - Native macOS menu bar app
 - Compact SwiftUI popover
 - Contacts with each client's local time
-- Favorite contacts
-- macOS WidgetKit widget
-- Time zone converter
-- Phone code lookup
+- Favorite contacts and macOS WidgetKit widget
+- Phone code lookup, including shared codes like `+1` and `+7`
 - Country name lookup
-- Expanded local country and time zone dataset
+- Bidirectional time converter
 - Multiple time zones for large countries
-- Practical time status labels
+- Time status labels: early morning, good time, evening, late night
 - Light, dark, and system theme
 - 12-hour and 24-hour time format
 - Launch at Login
-- Sparkle-based update checking foundation
 - Quit action from Settings and the status item menu
+- Sparkle update-checking foundation for future GitHub Releases
 - Local-first storage
 - Works offline
 
-## Screenshots
+## Install
 
-Screenshots will be added in `docs/screenshots/` before the first public binary release.
+The first public build is an **alpha/developer preview**. It is distributed through GitHub Releases, not the Mac App Store.
 
-- Contacts - `docs/screenshots/01-contacts.png` coming soon
-- Lookup - `docs/screenshots/02-add-contact-phone-lookup.png` coming soon
-- Converter - `docs/screenshots/03-converter.png` coming soon
-- Settings - `docs/screenshots/04-settings.png` coming soon
-- Widget - `docs/screenshots/05-widget.png` coming soon
+![Install TZ Mate](docs/assets/install-flow.svg)
 
-## Installation
+### Option 1: Download From GitHub Releases
 
-TZ Mate is currently available as a source-only alpha/developer preview.
+1. Open [GitHub Releases](https://github.com/RemDee13/TZMate/releases).
+2. Download the latest `TZMate-... .dmg`.
+3. Open the DMG.
+4. Drag **TZ Mate** to **Applications**.
+5. Launch **TZ Mate** from Applications. The app appears in the macOS menu bar.
 
-### Build From Source
+Alpha builds may show a macOS Gatekeeper warning if they are not Developer ID signed and notarized yet. For testing, you may need to right-click the app and choose **Open**. A polished public binary release should be Developer ID signed and notarized.
+
+### Option 2: Build From Source
+
+Requirements:
+
+- macOS 13 Ventura or newer
+- Xcode with macOS development tools
+
+Steps:
 
 1. Clone the repository.
 2. Open `TZMate.xcodeproj` in Xcode.
@@ -60,45 +75,88 @@ group.com.remdee.tzmate
 
 5. Build and run the `TZMate` scheme.
 
-### GitHub Releases
+Unsigned verification builds:
 
-The first GitHub Release is intended to be source-only for alpha testing. A public `.dmg` download is planned later. The intended binary release artifact is a signed and notarized `.dmg`.
+```sh
+xcodebuild -scheme TZMate -configuration Debug build CODE_SIGNING_ALLOWED=NO
+xcodebuild -scheme TZMateWidgetExtension -configuration Debug build CODE_SIGNING_ALLOWED=NO
+```
 
-Unsigned local builds may trigger macOS Gatekeeper warnings. Public binary releases outside the Mac App Store should be signed with a Developer ID certificate and notarized by Apple.
+## Using TZ Mate
 
-Update checking is planned through Sparkle and GitHub-hosted appcasts. The app currently points to:
+### Contacts
+
+Add clients or teammates with their country, city, and IANA time zone. TZ Mate shows their current local time, time difference, and whether it is a good time to call.
+
+### Lookup
+
+Search by phone code or country name:
+
+- `+49` -> Germany
+- `+1 212` -> United States and Canada
+- `+7` -> Russia and Kazakhstan
+- `Japan` -> Japan
+- `United Kingdom` -> UK time zones
+
+### Convert
+
+Use the Convert tab to plan calls across time zones. Both sides are editable, so you can answer:
+
+- If it is 10:00 for the client, what time is it for me?
+- If it is 16:00 for me, what time is it for the client?
+
+### Widget
+
+Add the TZ Mate widget from the macOS widget gallery to see favorite contacts at a glance. Favorites appear first; if there are no favorites, the widget shows the first saved contacts.
+
+If the widget does not appear during local development:
+
+1. Build and run the main app.
+2. Confirm both targets use the same Development Team and App Group.
+3. Open Settings -> Widget Diagnostics.
+4. Click **Repair Widget Storage**.
+5. Click **Reload Widget**.
+6. Remove the old widget and add a fresh **TZ Mate** widget.
+
+## Screenshots
+
+Real screenshots should be added before the first polished public binary release.
+
+- Contacts tab: `docs/screenshots/01-contacts.png`
+- Phone lookup: `docs/screenshots/02-add-contact-phone-lookup.png`
+- Converter: `docs/screenshots/03-converter.png`
+- Settings: `docs/screenshots/04-settings.png`
+- Widget: `docs/screenshots/05-widget.png`
+
+## Privacy
+
+- No account required
+- No backend
+- No analytics
+- No tracking
+- Contacts and settings stay on your Mac
+- The widget reads local App Group storage only
+- Optional update checks use Sparkle and the configured HTTPS appcast URL
+
+## Updates
+
+TZ Mate includes Sparkle 2 as the update-checking foundation for GitHub Releases distribution.
+
+Production automatic updates require:
+
+- Developer ID signing
+- Apple notarization
+- Sparkle EdDSA public key in the app
+- Sparkle-signed release archives
+- HTTPS `appcast.xml`
+
+The current appcast URL is:
 
 ```text
 https://remdee13.github.io/TZMate/appcast.xml
 ```
 
-This URL must be confirmed before the first public binary release.
-
-### Homebrew
-
-A Homebrew cask is planned later. It is not available yet.
-
-## Distribution
-
-Initial distribution is through GitHub, not the Mac App Store. The Mac App Store is not planned for the first public version.
-
-## Usage
-
-- Open TZ Mate from the macOS menu bar.
-- Add contacts to see client local time, status, and time difference.
-- Use Lookup to search by phone code or country name.
-- Use Convert to plan a call across time zones.
-- Add the macOS widget to see favorite contacts at a glance.
-- Use Settings to check for updates or enable automatic update checks once releases are configured.
-- Enable Launch at Login in Settings if you want TZ Mate to start automatically.
-- Quit the app from Settings or by right-clicking the menu bar item and choosing `Quit TZ Mate`.
-
 ## Development
-
-Requirements:
-
-- macOS 13 Ventura or newer
-- Xcode with macOS development tools installed
 
 List schemes:
 
@@ -106,25 +164,25 @@ List schemes:
 xcodebuild -list
 ```
 
-Build the main app without signing:
+Build the app:
 
 ```sh
 xcodebuild -scheme TZMate -configuration Debug build CODE_SIGNING_ALLOWED=NO
 ```
 
-Build the widget extension without signing:
+Build the widget extension:
 
 ```sh
 xcodebuild -scheme TZMateWidgetExtension -configuration Debug build CODE_SIGNING_ALLOWED=NO
 ```
 
-Signed builds require selecting a Development Team in Xcode and enabling App Groups for both the main app target and widget extension target.
-
-Sparkle is included through Swift Package Manager. If Xcode needs to resolve packages manually:
+Create local release artifacts:
 
 ```sh
-xcodebuild -resolvePackageDependencies -project TZMate.xcodeproj
+scripts/build_release.sh
 ```
+
+The script creates a ZIP and DMG under `dist/`. Public binary releases should be signed with Developer ID and notarized before broad distribution.
 
 ## Project Structure
 
@@ -143,6 +201,7 @@ TZMate/
 │   └── TZMate.entitlements
 ├── TZMateWidgetExtension/
 ├── docs/
+│   ├── assets/
 │   ├── releases/
 │   └── screenshots/
 ├── scripts/
@@ -155,53 +214,23 @@ TZMate/
 └── RELEASE_CHECKLIST.md
 ```
 
-## App Groups And Signing
+## Distribution
 
-TZ Mate uses this App Group identifier:
+Initial distribution is through GitHub Releases. The Mac App Store is not planned for the initial version.
 
+Recommended public release path:
 
-
-Both the main app and widget extension need the same App Group enabled so they can share local contacts and settings.
-
-## Updates
-
-TZ Mate uses Sparkle 2 for the update-checking foundation needed by GitHub Releases distribution.
-
-Production updates require:
-
-- A Developer ID signed and notarized app
-- The Sparkle EdDSA public key in `TZMate/Info.plist`
-- A signed release archive
-- An HTTPS `appcast.xml`
-- A confirmed final appcast URL
-
-Until the final appcast and signed release archives are published, the update UI is present for prerelease testing but production updates are not active.
-
-## Widget Troubleshooting
-
-If the widget does not appear in macOS:
-
-- Build and run the main app.
-- Open Notification Center, choose Edit Widgets, and search for `TZ Mate`.
-- Clean the build folder and rebuild if the widget is still missing.
-- Make sure both `TZMate` and `TZMateWidgetExtension` use the same Development Team.
-- Make sure both targets have App Groups enabled with.
-
-## Privacy
-
-- No account required
-- No backend
-- No analytics
-- No tracking
-- Contacts and settings are stored locally on the user's Mac
-- The widget reads local App Group storage only
-- Optional update checks use Sparkle and the configured HTTPS appcast URL
+1. Build Release archive.
+2. Sign with Developer ID.
+3. Notarize with Apple.
+4. Package as DMG.
+5. Upload to GitHub Releases.
+6. Publish Sparkle appcast when updates are ready.
 
 ## Roadmap
 
-- Signed and notarized GitHub Release
-- DMG installer
-- Better screenshot set
+- Developer ID signed and notarized DMG
+- Real screenshot set
 - Meeting time suggestions
 - Contact import/export
 - Homebrew cask

@@ -58,6 +58,8 @@
 		DD15B2C3D4E5F60000000001 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = DD15B2C3D4E5F60000000021 /* Sparkle */; };
 		DD15B2C3D4E5F60000000002 /* UpdateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD15B2C3D4E5F60000000011 /* UpdateService.swift */; };
 		EE20B2C3D4E5F60000000001 /* WidgetDiagnosticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE20B2C3D4E5F60000000011 /* WidgetDiagnosticsService.swift */; };
+		FF24B2C3D4E5F60000000001 /* SharedContactFileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF24B2C3D4E5F60000000011 /* SharedContactFileStore.swift */; };
+		FF24B2C3D4E5F60000000002 /* SharedContactFileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF24B2C3D4E5F60000000011 /* SharedContactFileStore.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -128,6 +130,7 @@
 		CC14B2C3D4E5F60000000011 /* SharedUserDefaultsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedUserDefaultsProvider.swift; sourceTree = "<group>"; };
 		DD15B2C3D4E5F60000000011 /* UpdateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateService.swift; sourceTree = "<group>"; };
 		EE20B2C3D4E5F60000000011 /* WidgetDiagnosticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetDiagnosticsService.swift; sourceTree = "<group>"; };
+		FF24B2C3D4E5F60000000011 /* SharedContactFileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedContactFileStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -233,6 +236,7 @@
 				AA13B2C3D4E5F60000000011 /* LaunchAtLoginService.swift */,
 				BB14B2C3D4E5F60000000011 /* DefaultSettingsService.swift */,
 				CC14B2C3D4E5F60000000011 /* SharedUserDefaultsProvider.swift */,
+				FF24B2C3D4E5F60000000011 /* SharedContactFileStore.swift */,
 				DD15B2C3D4E5F60000000011 /* UpdateService.swift */,
 				EE20B2C3D4E5F60000000011 /* WidgetDiagnosticsService.swift */,
 			);
@@ -455,6 +459,7 @@
 				AA13B2C3D4E5F60000000001 /* LaunchAtLoginService.swift in Sources */,
 				BB14B2C3D4E5F60000000001 /* DefaultSettingsService.swift in Sources */,
 				CC14B2C3D4E5F60000000001 /* SharedUserDefaultsProvider.swift in Sources */,
+				FF24B2C3D4E5F60000000001 /* SharedContactFileStore.swift in Sources */,
 				DD15B2C3D4E5F60000000002 /* UpdateService.swift in Sources */,
 				EE20B2C3D4E5F60000000001 /* WidgetDiagnosticsService.swift in Sources */,
 			);
@@ -480,6 +485,7 @@
 				77A1B2C3D4E5F6000000000D /* ContactStorageService.swift in Sources */,
 				77A1B2C3D4E5F6000000000E /* SettingsStorageService.swift in Sources */,
 				CC14B2C3D4E5F60000000002 /* SharedUserDefaultsProvider.swift in Sources */,
+				FF24B2C3D4E5F60000000002 /* SharedContactFileStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -618,7 +624,6 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
-				DEVELOPMENT_TEAM = RJH4M6H673;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -646,7 +651,6 @@
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
-				DEVELOPMENT_TEAM = RJH4M6H673;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -673,7 +677,6 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = RJH4M6H673;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
@@ -691,7 +694,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.remdee.tzmate;
+				PRODUCT_BUNDLE_IDENTIFIER = com.remdee.tzmate.TZMateWidgetExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
@@ -716,7 +719,6 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = RJH4M6H673;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = NO;
@@ -734,7 +736,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.remdee.tzmate;
+				PRODUCT_BUNDLE_IDENTIFIER = com.remdee.tzmate.TZMateWidgetExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;

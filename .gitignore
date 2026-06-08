@@ -12,6 +12,7 @@ xcuserdata/
 *.moved-aside
 DerivedData/
 build/
+dist/
 
 ## Obj-C/Swift specific
 *.hmap

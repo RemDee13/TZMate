@@ -20,11 +20,19 @@ struct TZMateWidgetEntryView: View {
         VStack(alignment: .leading, spacing: 8) {
             header
 
-            if entry.contacts.isEmpty {
+            if entry.contacts.isEmpty && entry.fileReadErrorDescription != nil {
+                debugFileReadError
+            } else if entry.contacts.isEmpty && entry.decodeErrorDescription != nil {
+                debugDecodeError
+            } else if entry.contacts.isEmpty && entry.allContactsCount > 0 {
+                debugDataExistsButEntryEmpty
+            } else if entry.contacts.isEmpty {
                 emptyState
             } else {
                 contactList
             }
+
+            debugContactCount
         }
         .padding(10)
         .widgetContainerBackground()
@@ -59,10 +67,79 @@ struct TZMateWidgetEntryView: View {
 
     private var contactList: some View {
         VStack(alignment: .leading, spacing: rowSpacing) {
-            ForEach(Array(entry.contacts.prefix(contactLimit))) { contact in
+            ForEach(entry.contacts) { contact in
                 contactRow(contact)
             }
         }
+    }
+
+    @ViewBuilder
+    private var debugContactCount: some View {
+        #if DEBUG
+        Text("DEBUG \(providerTimeText) · probe \(probeStatusText) · src \(entry.sourceDescription) · grp \(entry.appGroupContainerPath == nil ? "no" : "yes") · file \(entry.sharedFileExists ? "yes" : "no") · read \(entry.allContactsCount > 0 ? "yes" : "no") · dec \(entry.allContactsCount) · ent \(entry.entryContactsCount)")
+            .font(.system(size: 8, weight: .regular, design: .monospaced))
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+        #else
+        EmptyView()
+        #endif
+    }
+
+    @ViewBuilder
+    private var debugFileReadError: some View {
+        #if DEBUG
+        VStack(alignment: .leading, spacing: 3) {
+            Text("DEBUG: file read failed")
+                .font(.caption2.weight(.semibold))
+
+            Text(entry.fileReadErrorDescription ?? "")
+                .font(.system(size: 8, weight: .regular, design: .monospaced))
+                .foregroundStyle(.secondary)
+                .lineLimit(3)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+        #else
+        emptyState
+        #endif
+    }
+
+    @ViewBuilder
+    private var debugDecodeError: some View {
+        #if DEBUG
+        VStack(alignment: .leading, spacing: 3) {
+            Text("DEBUG: contact decode failed")
+                .font(.caption2.weight(.semibold))
+
+            Text(entry.decodeErrorDescription ?? "")
+                .font(.system(size: 8, weight: .regular, design: .monospaced))
+                .foregroundStyle(.secondary)
+                .lineLimit(3)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+        #else
+        emptyState
+        #endif
+    }
+
+    @ViewBuilder
+    private var debugDataExistsButEntryEmpty: some View {
+        #if DEBUG
+        VStack(alignment: .leading, spacing: 3) {
+            Text("DEBUG: data exists but entry contacts empty")
+                .font(.caption2.weight(.semibold))
+
+            if let decodeErrorDescription = entry.decodeErrorDescription {
+                Text(decodeErrorDescription)
+                    .font(.system(size: 8, weight: .regular, design: .monospaced))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+        #else
+        emptyState
+        #endif
     }
 
     private func contactRow(_ contact: Contact) -> some View {
@@ -110,21 +187,34 @@ struct TZMateWidgetEntryView: View {
         }
     }
 
-    private var contactLimit: Int {
+    private var rowSpacing: CGFloat {
+        widgetFamily == .systemLarge ? 7 : 5
+    }
+
+    private var widgetFamilyName: String {
         switch widgetFamily {
         case .systemSmall:
-            return 2
+            return "small"
         case .systemMedium:
-            return 4
+            return "medium"
         case .systemLarge:
-            return 8
+            return "large"
         default:
-            return 4
+            return "other"
         }
     }
 
-    private var rowSpacing: CGFloat {
-        widgetFamily == .systemLarge ? 7 : 5
+    private var providerTimeText: String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm"
+        formatter.timeZone = TimeZone.current
+        return formatter.string(from: entry.date)
+    }
+
+    private var probeStatusText: String {
+        entry.probeFileExists && entry.probeFileReadable && entry.probeFileContents == SharedContactFileStore.probeContents
+            ? "yes"
+            : "no"
     }
 
     private func locationText(for contact: Contact) -> String {
