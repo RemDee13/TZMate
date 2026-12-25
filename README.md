@@ -5,6 +5,7 @@
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-native-0F766E?style=for-the-badge)
 ![WidgetKit](https://img.shields.io/badge/WidgetKit-widget-2563EB?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-black?style=for-the-badge)
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/remdee13)
 
 **TZ Mate** is a native macOS menu bar app and widget for checking client local time, converting time zones, and planning international calls.
 
