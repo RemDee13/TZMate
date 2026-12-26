@@ -16,10 +16,10 @@ Capture these screenshots for the public prerelease.
 - One Good time status
 - One Late night or Evening status if possible
 
-### 2. `02-add-contact-phone-lookup.png`
+### 2. `02-lookup.png`
 
-- Add contact form open
-- Phone lookup result for `+1` or `+61`
+- Lookup tab selected
+- Phone lookup result for a shared code such as `+7`
 - Shows multiple countries or multiple time zones
 
 ### 3. `03-converter.png`
@@ -43,6 +43,7 @@ Capture these screenshots for the public prerelease.
 
 ## Style
 
+- Keep a dark version of every screenshot next to it, with `-dark` in the name: the main README shows it in the dark theme.
 - Use light mode for main screenshots unless dark mode looks better.
 - Keep the menu bar popover centered and clean.
 - Avoid showing private contacts, emails, or real phone numbers.
